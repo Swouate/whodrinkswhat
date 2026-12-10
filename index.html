@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>WhoDrinksWhat</title>
+  <meta name="description" content="Note la tournée de boissons en un clin d'œil.">
+  <meta name="theme-color" content="#16121f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tournée">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">La Tournée</span>
+      <span class="brand-total" id="total">0 boisson</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-edit" aria-label="Modifier les boissons">✎</button>
+    </div>
+  </header>
+
+  <p class="hint" id="hint">Touche pour ajouter · double-touche pour retirer</p>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+
+  <footer class="bottombar">
+    <button class="btn ghost" id="btn-reset">Vider</button>
+    <button class="btn primary" id="btn-summary">Résumé <span id="summary-count"></span></button>
+  </footer>
+
+  <!-- Résumé pour le barman -->
+  <section class="overlay summary" id="summary" hidden>
+    <div class="summary-inner">
+      <div class="summary-head">
+        <h2>Commande</h2>
+        <button class="icon-btn" id="btn-close-summary" aria-label="Fermer">✕</button>
+      </div>
+      <ol class="summary-list" id="summary-list"></ol>
+      <div class="summary-total" id="summary-total"></div>
+    </div>
+  </section>
+
+  <!-- Éditeur de boisson -->
+  <section class="overlay sheet-wrap" id="editor" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="sheet-head">
+        <button class="text-btn" id="ed-cancel">Annuler</button>
+        <h2 id="editor-title">Nouvelle boisson</h2>
+        <button class="text-btn strong" id="ed-save">OK</button>
+      </div>
+      <div class="sheet-top">
+        <div class="preview" id="ed-preview"></div>
+        <label class="field name-field">
+          <span>Nom</span>
+          <input id="ed-name" type="text" maxlength="24" placeholder="Ex. Spritz" autocomplete="off">
+        </label>
+      </div>
+      <div class="sheet-body">
+        <div class="field">
+          <span>Verre</span>
+          <div class="glass-picker" id="ed-glasses"></div>
+        </div>
+        <div class="field">
+          <span>Couleur de la boisson</span>
+          <div class="swatches" id="ed-liquid"></div>
+        </div>
+        <div class="field">
+          <span>Fond</span>
+          <div class="swatches" id="ed-bg"></div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="ed-foam">
+          <span>Mousse / crème sur le dessus</span>
+        </label>
+        <button class="btn danger wide" id="ed-delete">Supprimer cette boisson</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="drinks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
